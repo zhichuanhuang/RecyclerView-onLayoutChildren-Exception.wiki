@@ -67,3 +67,6 @@ mChildHelper.indexOfChild这个方法干了什么呢？看下面代码，首先�
 
 后续：
 加了打点监控上线灰度之后，没有发现相关异常，也没发现相关异常打点上报。看来问题确实搞定了。
+
+总结：
+这是RecyclerView的一个坑，不要对RecyclerView的子view做隐藏操作，如果做了隐藏操作要及时notifyDataSetChanged（网上人家说的），另外感觉RecyclerView的item的展示动画也是较多坑。
