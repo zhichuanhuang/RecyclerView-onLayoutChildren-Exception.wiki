@@ -2,46 +2,46 @@
 Added View has RecyclerView as parent but view is not a real child. Unfiltered index:0
 查找源码发现报异常的地方是在RecyclerView的addViewInt：
         
-private void addViewInt(View child, int index, boolean disappearing) {
-            RecyclerView.ViewHolder holder = RecyclerView.getChildViewHolderInt(child);
-            if (!disappearing && !holder.isRemoved()) {
-                this.mRecyclerView.mViewInfoStore.removeFromDisappearedInLayout(holder);
-            } else {
-                this.mRecyclerView.mViewInfoStore.addToDisappearedInLayout(holder);
-            }
-            RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams)child.getLayoutParams();
-            if (!holder.wasReturnedFromScrap() && !holder.isScrap()) {
-                if (child.getParent() == this.mRecyclerView) {
-                    int currentIndex = this.mChildHelper.indexOfChild(child);
-                    if (index == -1) {
-                        index = this.mChildHelper.getChildCount();
-                    }
-                    if (currentIndex == -1) {
-                        throw new IllegalStateException("Added View has RecyclerView as parent but view is not a real child. Unfiltered index:" + this.mRecyclerView.indexOfChild(child) + this.mRecyclerView.exceptionLabel());
-                    }
-                    if (currentIndex != index) {
-                        this.mRecyclerView.mLayout.moveView(currentIndex, index);
-                    }
-                } else {
-                    this.mChildHelper.addView(child, index, false);
-                    lp.mInsetsDirty = true;
-                    if (this.mSmoothScroller != null && this.mSmoothScroller.isRunning()) {
-                        this.mSmoothScroller.onChildAttachedToWindow(child);
-                    }
-                }
-            } else {
-                if (holder.isScrap()) {
-                    holder.unScrap();
-                } else {
-                    holder.clearReturnedFromScrapFlag();
-                }
-                this.mChildHelper.attachViewToParent(child, index, child.getLayoutParams(), false);
-            }
-            if (lp.mPendingInvalidate) {
-                holder.itemView.invalidate();
-                lp.mPendingInvalidate = false;
-            }
-        }
+`private void addViewInt(View child, int index, boolean disappearing) {`
+            `RecyclerView.ViewHolder holder = RecyclerView.getChildViewHolderInt(child);`
+            `if (!disappearing && !holder.isRemoved()) {`
+                `this.mRecyclerView.mViewInfoStore.removeFromDisappearedInLayout(holder);`
+            `} else {`
+                `this.mRecyclerView.mViewInfoStore.addToDisappearedInLayout(holder);`
+            `}`
+            `RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams)child.getLayoutParams();`
+            `if (!holder.wasReturnedFromScrap() && !holder.isScrap()) {`
+                `if (child.getParent() == this.mRecyclerView) {`
+                    `int currentIndex = this.mChildHelper.indexOfChild(child);`
+                    `if (index == -1) {`
+                        `index = this.mChildHelper.getChildCount();`
+                    `}`
+                    `if (currentIndex == -1) {`
+                        `throw new IllegalStateException("Added View has RecyclerView as parent but view is not a real child. Unfiltered index:" + this.mRecyclerView.indexOfChild(child) + this.mRecyclerView.exceptionLabel());`
+                    `}`
+                    `if (currentIndex != index) {`
+                        `this.mRecyclerView.mLayout.moveView(currentIndex, index);`
+                    `}`
+                `} else {`
+                    `this.mChildHelper.addView(child, index, false);`
+                    `lp.mInsetsDirty = true;`
+                    `if (this.mSmoothScroller != null && this.mSmoothScroller.isRunning()) {`
+                        `this.mSmoothScroller.onChildAttachedToWindow(child);`
+                    `}`
+                `}`
+            `} else {`
+                `if (holder.isScrap()) {`
+                    `holder.unScrap();`
+                `} else {`
+                    `holder.clearReturnedFromScrapFlag();`
+                `}`
+                `this.mChildHelper.attachViewToParent(child, index, child.getLayoutParams(), false);`
+            `}`
+            `if (lp.mPendingInvalidate) {`
+                `holder.itemView.invalidate();`
+                `lp.mPendingInvalidate = false;`
+            `}`
+        `}`
 
 是ChildHelper.indexOfChild(child)获取子View的索引位置出现-1；
 网上说了很多，有些说是动画引起的，但是发现异常信息里边index都是为0的，所以这个不太可能是RecyclerView的Item做动画引起。
