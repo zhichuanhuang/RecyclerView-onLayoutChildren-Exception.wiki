@@ -48,14 +48,14 @@ Added View has RecyclerView as parent but view is not a real child. Unfiltered i
 这个crash产生的直接原因很简单，就是持有的childview的父view已经是RecyclerView了，换句话说这个View已经在RecyclerView上，并且这个View的mChildHelper.indexOfChild(child)==-1。 
 mChildHelper.indexOfChild这个方法干了什么呢？看下面代码，首先会找到这个View在RecyclerView中的index，如果没找到直接返回-1；如果有这个View，再去mBuket中寻找，如果发现这个View是个隐藏View，则返回-1. Buket中记录了隐藏的View的index，什么View需要被隐藏呢？
     
-int indexOfChild(View child) {
-        int index = this.mCallback.indexOfChild(child);
-        if (index == -1) {
-            return -1;
-        } else {
-            return this.mBucket.get(index) ? -1 : index - this.mBucket.countOnesBefore(index);
-        }
-    }
+`int indexOfChild(View child) {`
+        `int index = this.mCallback.indexOfChild(child);`
+        `if (index == -1) {`
+            `return -1;`
+        `} else {`
+            `return this.mBucket.get(index) ? -1 : index - this.mBucket.countOnesBefore(index);`
+        `}`
+    `}`
 
 继续追查发现0的位置要么是下拉刷新，要么是加载更多，因为下拉刷新和加载更多也是RecyclerView的一个Item添加进去的。
 发现代码里边有可能把加载更多的控件隐藏，同时又没及时调用notifyDataSetChanged。
