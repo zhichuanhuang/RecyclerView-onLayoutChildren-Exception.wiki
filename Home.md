@@ -8,7 +8,6 @@ Added View has RecyclerView as parent but view is not a real child. Unfiltered i
             `} else {`
                 `this.mRecyclerView.mViewInfoStore.addToDisappearedInLayout(holder);`
             `}`
-
             `RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams)child.getLayoutParams();`
             `if (!holder.wasReturnedFromScrap() && !holder.isScrap()) {`
                 `if (child.getParent() == this.mRecyclerView) {`
