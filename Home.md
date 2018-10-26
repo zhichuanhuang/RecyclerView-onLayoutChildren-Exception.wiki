@@ -9,7 +9,6 @@ private void addViewInt(View child, int index, boolean disappearing) {
             } else {
                 this.mRecyclerView.mViewInfoStore.addToDisappearedInLayout(holder);
             }
-
             RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams)child.getLayoutParams();
             if (!holder.wasReturnedFromScrap() && !holder.isScrap()) {
                 if (child.getParent() == this.mRecyclerView) {
@@ -17,11 +16,9 @@ private void addViewInt(View child, int index, boolean disappearing) {
                     if (index == -1) {
                         index = this.mChildHelper.getChildCount();
                     }
-
                     if (currentIndex == -1) {
                         throw new IllegalStateException("Added View has RecyclerView as parent but view is not a real child. Unfiltered index:" + this.mRecyclerView.indexOfChild(child) + this.mRecyclerView.exceptionLabel());
                     }
-
                     if (currentIndex != index) {
                         this.mRecyclerView.mLayout.moveView(currentIndex, index);
                     }
@@ -38,15 +35,12 @@ private void addViewInt(View child, int index, boolean disappearing) {
                 } else {
                     holder.clearReturnedFromScrapFlag();
                 }
-
                 this.mChildHelper.attachViewToParent(child, index, child.getLayoutParams(), false);
             }
-
             if (lp.mPendingInvalidate) {
                 holder.itemView.invalidate();
                 lp.mPendingInvalidate = false;
             }
-
         }
 
 是ChildHelper.indexOfChild(child)获取子View的索引位置出现-1；
